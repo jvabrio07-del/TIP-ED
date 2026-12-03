@@ -137,6 +137,9 @@ const Welcome = {
                 step.classList.remove('active');
             }
         });
+        if (this.container) {
+            this.container.scrollTop = 0;
+        }
     },
 
     handleStep2Next() {
