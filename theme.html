@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Theme - TIP'ED</title>
+    <meta name="description" content="TIP'ED Theme Settings">
+    <meta name="theme-color" content="#A4956D">
+    <link rel="icon" type="image/png" href="assets/images/favicon_light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="assets/images/favicon_dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/images/favicon_light.png">
+
+    <!-- Early Theme Init (prevents flash before paint) -->
+    <script src="js/theme-init.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+
+<body data-page="theme">
+
+    <!-- App Viewport -->
+    <div class="app-viewport" id="app-viewport">
+
+        <!-- Theme Subpage -->
+        <section id="subpage-theme" class="subpage-container active" aria-label="Theme Selection">
+            <div class="subpage-content-wrapper theme-subpage-wrapper">
+                <div class="subpage-topbar">
+                    <button class="btn-circle-back" id="btn-back-theme" aria-label="Back to Settings">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20,11H7.83L13.42,5.41L12,4L4,12L12,20L13.41,18.59L7.83,13H20V11Z" />
+                        </svg>
+                    </button>
+                    <h2 class="subpage-title">Theme</h2>
+                </div>
+
+                <div class="theme-form-container">
+                    <p class="theme-appearance-label">APPEARANCE</p>
+
+                    <div class="theme-options-grid">
+                        <!-- Light Theme -->
+                        <div class="theme-card-option" id="theme-card-light">
+                            <div class="theme-preview-box light-preview"></div>
+                            <span class="theme-card-label">Light</span>
+                        </div>
+
+                        <!-- Dark Theme -->
+                        <div class="theme-card-option" id="theme-card-dark">
+                            <div class="theme-preview-box dark-preview">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12.3,2A10,10 0 0,0 22,12C22,17.52 17.52,22 12,22A10,10 0 0,1 12,2Z" />
+                                </svg>
+                            </div>
+                            <span class="theme-card-label">Dark</span>
+                        </div>
+
+                        <!-- System Theme -->
+                        <div class="theme-card-option" id="theme-card-system">
+                            <div class="theme-preview-box system-preview">
+                                <div class="system-split-left"></div>
+                                <div class="system-split-right"></div>
+                            </div>
+                            <span class="theme-card-label">System default</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast Notification -->
+        <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

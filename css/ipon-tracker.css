@@ -1,0 +1,887 @@
+.ipon-screen {
+    min-height: 100%;
+}
+
+.ipon-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 20px 140px;
+}
+
+.ipon-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ipon-header h1 {
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.ipon-header p {
+    margin-top: 3px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ipon-savings-card {
+    padding: 18px 20px;
+    border: 1px solid var(--card-stroke);
+    border-radius: 22px;
+    background: linear-gradient(135deg, #F5F0E4 0%, #EAE1CE 100%);
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
+}
+
+[data-theme="dark"] .ipon-savings-card {
+    border-color: rgba(200, 189, 156, 0.1);
+    background: linear-gradient(135deg, #3B3222 0%, #2B241A 100%);
+    color: #F2F2F7;
+}
+
+.ipon-savings-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .ipon-savings-card h2 {
+    color: var(--gold-primary-light);
+}
+
+.ipon-savings-card h2 svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.ipon-current-amount {
+    display: block;
+    margin: 8px 0 14px;
+    font-size: clamp(24px, 4vw, 28px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.ipon-totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ipon-total-row {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 8px;
+    border-radius: 14px;
+    border: 1.5px solid var(--gold-primary);
+    color: #403430;
+    font-size: 11.5px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.ipon-total-row span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ipon-total-row strong {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ipon-total-allowance {
+    background: linear-gradient(135deg, #DFD2AD 0%, #F3EDE0 55%, #D8CBA8 100%);
+    border-color: var(--gold-border);
+}
+
+.ipon-total-added {
+    background: linear-gradient(135deg, #F8F0BE 0%, #FBF6D8 55%, #EDE2A2 100%);
+    border-color: #D4C36A;
+}
+
+.ipon-total-used {
+    background: linear-gradient(135deg, #FCDCC7 0%, #FDE9DC 55%, #F4C4A8 100%);
+    border-color: #E8B090;
+}
+
+[data-theme="dark"] .ipon-total-row {
+    color: #F8F4E8;
+}
+
+[data-theme="dark"] .ipon-total-allowance {
+    background: linear-gradient(135deg, #3A301F 0%, #4A3D28 55%, #2D2518 100%);
+    border-color: var(--gold-primary);
+}
+
+[data-theme="dark"] .ipon-total-added {
+    background: linear-gradient(135deg, #36321D 0%, #443F25 55%, #2A2716 100%);
+    border-color: #7A703C;
+}
+
+[data-theme="dark"] .ipon-total-used {
+    background: linear-gradient(135deg, #38241D 0%, #4A2F26 55%, #2C1C16 100%);
+    border-color: #7D4D3D;
+}
+
+.ipon-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0 20px;
+}
+
+.ipon-actions button {
+    min-height: 48px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font: 700 13px var(--font-main);
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ipon-actions button:active {
+    transform: scale(0.98);
+}
+
+.ipon-deposit-button {
+    border: 2px solid var(--gold-primary-light);
+    background: var(--button-gold-bg);
+    box-shadow: 0 4px 12px rgba(164, 149, 109, 0.22);
+}
+
+.ipon-withdraw-button {
+    border: 0;
+    background: #E53935;
+}
+
+.ipon-actions button span {
+    margin-right: 4px;
+    font-size: 18px;
+}
+
+.ipon-goal-card {
+    padding: 16px;
+    border: 1px solid var(--card-stroke);
+    border-radius: 20px;
+    background: var(--surface-color);
+    box-shadow: var(--card-shadow);
+}
+
+.ipon-goal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.ipon-goal-heading h2 {
+    min-width: 0;
+    color: var(--gold-primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .ipon-goal-heading h2 {
+    color: var(--gold-primary-light);
+}
+
+.ipon-edit-goal {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: var(--gold-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.ipon-edit-goal svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.ipon-progress-track {
+    height: 10px;
+    overflow: hidden;
+    border: 2px solid var(--gold-primary-light);
+    border-radius: 999px;
+    background: var(--gold-subtle);
+}
+
+.ipon-progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--button-gold-bg);
+    transition: width 0.25s ease;
+}
+
+.ipon-goal-summary {
+    margin-top: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.ipon-simulation-card {
+    margin-top: 16px;
+    padding: 0;
+    border: 1px solid var(--card-stroke);
+    border-radius: 20px;
+    background: var(--surface-color);
+    box-shadow: var(--card-shadow);
+}
+
+.ipon-simulation-title {
+    margin: 0;
+}
+
+.ipon-simulation-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 88px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ipon-simulation-toggle:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: -3px;
+}
+
+.ipon-simulation-toggle-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ipon-simulation-toggle-label {
+    color: var(--gold-primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .ipon-simulation-toggle-label {
+    color: var(--gold-primary-light);
+}
+
+.ipon-simulation-toggle-hint {
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    font-weight: 400;
+}
+
+.ipon-simulation-chevron {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    margin-right: 3px;
+    border-right: 2px solid var(--gold-primary);
+    border-bottom: 2px solid var(--gold-primary);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.18s ease;
+}
+
+.ipon-simulation-toggle[aria-expanded="true"] .ipon-simulation-chevron {
+    transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.ipon-simulation-content {
+    padding: 0 18px 18px;
+}
+
+.ipon-simulation-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ipon-simulation-heading h2 {
+    color: var(--gold-primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .ipon-simulation-heading h2 {
+    color: var(--gold-primary-light);
+}
+
+.ipon-simulation-heading p,
+.ipon-simulation-note {
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.ipon-simulation-heading-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+}
+
+.ipon-simulation-help,
+.ipon-simulation-reset {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid var(--gold-primary-light);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gold-primary-dark);
+    font: 700 11px var(--font-main);
+    cursor: pointer;
+}
+
+[data-theme="dark"] .ipon-simulation-help,
+[data-theme="dark"] .ipon-simulation-reset {
+    color: var(--gold-primary-light);
+}
+
+.ipon-simulation-instructions {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border: 1px solid var(--card-stroke);
+    border-radius: 14px;
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.ipon-simulation-instructions h3 {
+    margin-bottom: 5px;
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.ipon-simulation-instructions ol {
+    padding-left: 18px;
+}
+
+.ipon-simulation-instructions li + li {
+    margin-top: 3px;
+}
+
+.ipon-simulation-instructions p {
+    margin-top: 7px;
+}
+
+.ipon-simulation-controls {
+    margin-top: 16px;
+}
+
+.ipon-simulation-controls > label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ipon-simulation-input-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(125px, 0.45fr);
+    gap: 10px;
+}
+
+.ipon-simulation-input-row .ipon-input-wrap {
+    min-height: 46px;
+}
+
+.ipon-simulation-frequency-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px solid var(--gold-primary-light);
+    border-radius: 11px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ipon-simulation-frequency-label select {
+    min-width: 0;
+    border: 0;
+    outline-color: var(--gold-primary);
+    background: transparent;
+    color: var(--text-primary);
+    font: 700 12px var(--font-main);
+    cursor: pointer;
+}
+
+.ipon-simulation-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.ipon-simulation-plan {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--card-stroke);
+    border-radius: 16px;
+    background: var(--bg-color);
+}
+
+.ipon-simulation-projected {
+    border-color: var(--gold-primary-light);
+    background: var(--gold-subtle);
+}
+
+.ipon-simulation-plan h3 {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.ipon-simulation-balance {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text-primary);
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.ipon-simulation-target,
+.ipon-simulation-summary {
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ipon-simulation-progress {
+    height: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--divider-color);
+}
+
+.ipon-simulation-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--gold-primary);
+    transition: width 0.2s ease;
+}
+
+.ipon-simulation-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ipon-simulation-results > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    background: var(--gold-subtle);
+}
+
+.ipon-simulation-results span {
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    line-height: 1.4;
+}
+
+.ipon-simulation-results strong {
+    color: var(--text-primary);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.ipon-simulation-note {
+    margin-top: 10px;
+}
+
+.ipon-history-section {
+    margin-top: 20px;
+}
+
+.ipon-history-section h2 {
+    margin-bottom: 8px;
+    color: var(--gold-primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .ipon-history-section h2 {
+    color: var(--gold-primary-light);
+}
+
+.ipon-history-list {
+    overflow: hidden;
+    border: 1px solid var(--card-stroke);
+    border-radius: 20px;
+    background: var(--surface-color);
+    box-shadow: var(--card-shadow);
+}
+
+.ipon-empty-state {
+    padding: 20px 12px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.ipon-history-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--divider-color);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ipon-history-row:active {
+    opacity: 0.8;
+}
+
+.ipon-history-row:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: -2px;
+}
+
+.ipon-history-row:last-child {
+    border-bottom: 0;
+}
+
+.ipon-history-details {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ipon-history-details strong {
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.ipon-history-details span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.ipon-history-amount {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.ipon-history-row.deposit .ipon-history-amount {
+    color: var(--success-green);
+}
+
+.ipon-history-row.withdrawal .ipon-history-amount {
+    color: var(--danger-red);
+}
+
+.ipon-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.68);
+}
+
+.ipon-modal-card {
+    width: min(100%, 420px);
+    padding: 24px;
+    border: 1px solid var(--gold-primary-light);
+    border-radius: 22px;
+    background: var(--surface-color);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+
+.ipon-modal-card h2 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    font-size: 18px;
+}
+
+.ipon-modal-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ipon-modal-card label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ipon-entry-date {
+    margin-bottom: 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.ipon-entry-balance {
+    margin-bottom: 4px;
+    color: var(--gold-primary);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.ipon-modal-card input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--gold-primary-light);
+    border-radius: 11px;
+    outline-color: var(--gold-primary);
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.ipon-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+    padding-left: 12px;
+    border: 1px solid var(--gold-primary-light);
+    border-radius: 11px;
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.ipon-input-wrap:focus-within {
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 0 2px rgba(164, 149, 109, 0.22);
+}
+
+.ipon-input-wrap>span {
+    flex: 0 0 auto;
+}
+
+.ipon-input-wrap input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.ipon-form-error {
+    min-height: 0;
+    color: var(--danger-red);
+    font-size: 13px;
+}
+
+.ipon-form-error:empty {
+    display: none;
+}
+
+.ipon-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ipon-modal-actions button {
+    min-height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font: 700 13px var(--font-main);
+    cursor: pointer;
+}
+
+.ipon-modal-actions .ipon-delete-button {
+    margin-right: auto;
+    border: 1px solid rgba(229, 57, 53, 0.45);
+    background: var(--danger-red);
+    color: #FFFFFF;
+}
+
+.ipon-cancel-button {
+    border: 1px solid var(--card-stroke);
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.ipon-confirm-button {
+    border: 1px solid var(--gold-primary-light);
+    background: var(--button-gold-bg);
+    color: #FFFFFF;
+}
+
+@media (min-width: 760px) {
+    .ipon-container {
+        max-width: 1080px;
+        padding: 24px 32px 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ipon-header {
+        gap: 12px;
+    }
+
+    .ipon-savings-card {
+        padding: 18px 16px;
+        border-radius: 20px;
+    }
+
+    .ipon-totals {
+        gap: 6px;
+    }
+
+    .ipon-total-row {
+        padding: 8px 6px;
+        font-size: 10.5px;
+    }
+
+    .ipon-total-row strong {
+        font-size: 11.5px;
+    }
+
+    .ipon-actions {
+        gap: 8px;
+        margin: 14px 0 18px;
+    }
+
+    .ipon-actions button {
+        min-height: 46px;
+        font-size: 12px;
+    }
+
+    .ipon-goal-card {
+        padding: 16px;
+    }
+
+    .ipon-simulation-card {
+        padding: 0;
+    }
+
+    .ipon-simulation-content {
+        padding: 0 15px 15px;
+    }
+
+    .ipon-simulation-toggle {
+        min-height: 84px;
+        padding: 12px 15px;
+    }
+
+    .ipon-simulation-heading-actions {
+        gap: 5px;
+    }
+
+    .ipon-simulation-help,
+    .ipon-simulation-reset {
+        padding: 0 10px;
+        font-size: 10px;
+    }
+
+    .ipon-simulation-comparison {
+        gap: 7px;
+    }
+
+    .ipon-simulation-plan {
+        padding: 11px;
+    }
+
+    .ipon-goal-heading h2,
+    .ipon-history-section h2 {
+        font-size: 13px;
+    }
+
+    .ipon-header h1 {
+        font-size: 20px;
+    }
+
+    .ipon-header p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .ipon-simulation-input-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ipon-simulation-frequency-label {
+        min-height: 42px;
+    }
+}

@@ -1,0 +1,256 @@
+/* Spending Analysis */
+.analysis-screen {
+    width: 100%;
+    max-width: 900px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px 20px 140px;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+}
+.analysis-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.analysis-heading h1 {
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+.analysis-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.analysis-receipt-button {
+    min-height: 38px;
+    border: 1.5px solid var(--gold-primary-light);
+    border-radius: 24px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #A4956D 0%, #C8BD9C 100%);
+    color: #fff;
+    font: 700 13px var(--font-main);
+    box-shadow: none;
+    cursor: pointer;
+}
+.analysis-receipt-button svg { width: 17px; height: 17px; fill: currentColor; }
+.analysis-month-wrap {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    align-items: center;
+    margin-bottom: 14px;
+    text-align: center;
+}
+.analysis-month-wrap label {
+    font-size: 16px;
+    font-weight: 700;
+}
+.analysis-month-wrap input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+.analysis-month-arrow {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--gold-primary);
+    cursor: pointer;
+}
+.analysis-month-arrow:first-child { justify-self: start; }
+.analysis-month-arrow:last-of-type { justify-self: end; }
+.analysis-month-arrow svg { width: 24px; height: 24px; fill: currentColor; }
+.analysis-spent-card {
+    min-height: 88px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(64, 52, 48, .08);
+    background: linear-gradient(135deg, #A4956D 0%, #D0C7AA 58%, #A4956D 100%);
+    color: #403430;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(64, 52, 48, .08);
+    margin-bottom: 18px;
+}
+[data-theme="dark"] .analysis-spent-card {
+    color: #F8F4E8;
+    border-color: #D0C7AA;
+    background: linear-gradient(135deg, #A4956D 0%, #C8BD9C 58%, #A4956D 100%);
+}
+.analysis-spent-card span { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.analysis-spent-card strong { font-size: clamp(24px, 5vw, 28px); line-height: 1.1; letter-spacing: -0.5px; }
+.analysis-section {
+    min-width: 0;
+    margin-bottom: 18px;
+}
+.analysis-section h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-bottom: 10px;
+}
+.analysis-weekly-chart {
+    height: 190px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px 12px 10px;
+    border: 1px solid var(--card-stroke);
+    border-radius: 18px;
+    background: var(--surface-color);
+    box-shadow: var(--card-shadow);
+}
+.analysis-week-column {
+    display: grid;
+    grid-template-rows: 18px minmax(0, 1fr) 24px;
+    align-items: stretch;
+    justify-items: center;
+    min-width: 0;
+}
+.analysis-week-bar-wrap {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.analysis-week-bar {
+    width: min(56px, 72%);
+    background: linear-gradient(180deg, #C8BD9C 0%, #A4956D 100%);
+    border-radius: 8px 8px 3px 3px;
+}
+.analysis-week-column small {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--gold-primary);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.analysis-week-column span {
+    align-self: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+}
+.analysis-category-section { margin-top: 0; }
+.analysis-category-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--card-stroke);
+    border-radius: 14px;
+    background: var(--surface-color);
+    box-shadow: var(--card-shadow);
+    margin-top: 10px;
+}
+.analysis-category-row:first-child {
+    margin-top: 0;
+}
+.analysis-category-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.analysis-category-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-primary);
+}
+.analysis-category-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+.analysis-category-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.analysis-category-value {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold-primary);
+    white-space: nowrap;
+}
+.analysis-category-track {
+    height: 7px;
+    background: var(--divider-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+.analysis-category-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #A4956D, #D0C7AA);
+    border-radius: inherit;
+}
+.analysis-empty {
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 20px 14px;
+    text-align: center;
+    border: 1px solid var(--card-stroke);
+    border-radius: 16px;
+    background: var(--surface-color);
+    box-shadow: var(--card-shadow);
+}
+@media (min-width: 760px) {
+    .analysis-screen {
+        max-width: 1080px;
+        padding: 24px 32px 120px;
+    }
+
+    .analysis-overview {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+    }
+
+    .analysis-spent-card {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+
+    .analysis-section {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .analysis-heading h1 { font-size: 20px; }
+    .analysis-receipt-button { min-height: 36px; padding: 0 10px; }
+    .analysis-receipt-button span { display: none; }
+    .analysis-receipt-button svg { width: 18px; height: 18px; }
+    .analysis-month-wrap label { font-size: 15px; }
+    .analysis-spent-card { min-height: 82px; padding: 14px 16px; }
+    .analysis-weekly-chart { height: 172px; padding: 12px 8px 8px; }
+    .analysis-category-name { font-size: 13.5px; }
+    .analysis-category-value { font-size: 14px; }
+}

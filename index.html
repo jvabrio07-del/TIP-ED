@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TIP'ED - Track, Identify, and Personalize Expense Diary</title>
+    <meta name="description" content="TIP'ED: Web Conversion of Midterm Android Application">
+    <meta name="theme-color" content="#A4956D">
+    <link rel="icon" type="image/png" href="assets/images/favicon_light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="assets/images/favicon_dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/images/favicon_light.png">
+
+    <!-- Early Theme Init (prevents flash before paint) -->
+    <script src="js/theme-init.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/welcome.css">
+</head>
+
+<body data-page="welcome">
+
+    <!-- App Viewport -->
+    <div class="app-viewport" id="app-viewport">
+
+        <!-- Welcome Wizard -->
+        <div id="welcome-view" class="welcome-view" aria-label="Welcome and Setup Wizard">
+            <div class="onboarding-steps-container" id="onboarding-steps-container">
+
+                <!-- Step 1: Splash -->
+                <div class="onboarding-step active" id="onboard-step1">
+                    <img src="assets/images/welcome_top_left.png" alt="" class="graphic-top-left" aria-hidden="true">
+                    <img src="assets/images/welcome_down_right.png" alt="" class="graphic-down-right"
+                        aria-hidden="true">
+
+                    <div class="welcome-step1-body">
+                        <div class="welcome-center-content">
+                            <h2 class="welcome-prefix">Welcome to</h2>
+                            <div class="welcome-logo-box">
+                                <img src="assets/images/t_logo.png" alt="TIP'ED Logo"
+                                    class="welcome-logo-img dynamic-brand-logo">
+                                <p class="welcome-unabbreviated">Track, Identify, and Personalize Expense Diary</p>
+                            </div>
+                            <button class="btn-gold btn-get-started" id="btn-get-started">Get started</button>
+                        </div>
+
+                        <div class="welcome-footer">
+                            <p class="welcome-footer-org">
+                                GASTADOR A.Y. 2026 - 2027<br>
+                                University of Camarines Norte - CCMS
+                            </p>
+                            <span class="welcome-footer-ver">TIP’ED v1.0.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1.5: Before We Start (Disclaimer) -->
+                <div class="onboarding-step" id="onboard-disclaimer">
+                    <div class="disclaimer-card-wrapper">
+                        <div class="disclaimer-card">
+                            <div class="disclaimer-icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M11,7H13V9H11V7M11,11H13V17H11V11Z"/></svg>
+                            </div>
+
+                            <h2 class="disclaimer-title">Before We Start</h2>
+
+                            <p class="disclaimer-lead">
+                                Before you begin using <strong>TIP'ED (Track, Identify, and Personalize Expense Diary)</strong>, please take a moment to understand how this system works.
+                            </p>
+
+                            <p class="disclaimer-body">
+                                TIP'ED is a web-based personal finance application designed to help you record, organize, and monitor your income and expenses online. It provides transaction history, spending summaries, and visualizations to help you become more aware of your personal spending habits.
+                            </p>
+
+                            <p class="disclaimer-subheading">Please be aware of the following:</p>
+
+                            <ul class="disclaimer-list">
+                                <li><strong>Personal Data:</strong> Information you enter, including your name, financial records, and transaction details, is stored locally in your browser using local storage.</li>
+                                <li><strong>Data Security:</strong> Your records remain on the device and browser where you use the application. You are responsible for securing your device and browser profile.</li>
+                                <li><strong>Data Loss:</strong> Clearing your browser data, changing browsers, or using another device may result in the loss or unavailability of your records. TIP'ED does not automatically back up or synchronize your information.</li>
+                                <li><strong>Sensitive Information:</strong> Do not enter passwords, PINs, complete banking credentials, or other highly confidential information.</li>
+                                <li><strong>Financial Disclaimer:</strong> TIP'ED is intended for personal expense tracking and budgeting purposes only. It does not provide professional financial, investment, or banking advice.</li>
+                                <li><strong>User Responsibility:</strong> You are responsible for the accuracy of your entries, maintaining your records, and any financial decisions you make based on the information presented.</li>
+                            </ul>
+
+                            <p class="disclaimer-ack">
+                                By proceeding, you acknowledge that you have read and understood these reminders and agree to use TIP'ED responsibly.
+                            </p>
+
+                            <p class="disclaimer-thanks"><strong>Thank you for choosing TIP'ED!</strong></p>
+
+                            <div class="disclaimer-actions">
+                                <button class="btn-outlined" id="btn-disclaimer-exit" type="button">Exit</button>
+                                <button class="btn-gold" id="btn-disclaimer-continue" type="button">I Understand &amp; Continue</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Name & Currency -->
+                <div class="onboarding-step" id="onboard-step2">
+                    <div class="onboard-land-split">
+                        <div class="onboard-land-left">
+                            <header class="step-header">
+                                <img src="assets/images/t_logo.png" alt="TIP'ED Logo"
+                                    class="step-logo-small dynamic-brand-logo">
+                                <p class="step-tagline-small">Track, Identify, and Personalize Expense Diary</p>
+                            </header>
+
+                            <h2 class="step-question-heading">What should we<br>call you?</h2>
+                        </div>
+
+                        <div class="onboard-land-right">
+                            <label class="step-label" for="et-onboard-name">Name:</label>
+                            <input type="text" id="et-onboard-name" class="form-capsule-input"
+                                placeholder="Enter your name...">
+
+                            <label class="step-label" for="sp-onboard-currency">Country/Currency:</label>
+                            <select id="sp-onboard-currency" class="form-capsule-select">
+                                <option value="Philippines (PHP)">Philippines (PHP)</option>
+                                <option value="United States (USD)">United States (USD)</option>
+                                <option value="Euro (EUR)">Euro (EUR)</option>
+                            </select>
+
+                            <div class="step-actions-row">
+                                <button class="btn-outlined" id="btn-step2-back">Back</button>
+                                <button class="btn-gold" id="btn-step2-next">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Funding Source -->
+                <div class="onboarding-step" id="onboard-step3">
+                    <div class="onboard-land-split">
+                        <div class="onboard-land-left">
+                            <header class="step-header">
+                                <img src="assets/images/t_logo.png" alt="TIP'ED Logo"
+                                    class="step-logo-small dynamic-brand-logo">
+                                <p class="step-tagline-small">Track, Identify, and Personalize Expense Diary</p>
+                            </header>
+
+                            <h2 class="step-question-heading">Where does your<br>money usually<br>come from?</h2>
+                        </div>
+
+                        <div class="onboard-land-right">
+                            <span class="step-label">Select all that apply:</span>
+
+                            <div class="options-capsule-list">
+                                <div class="capsule-option-item source-option selected" data-value="Parents / Guardian">
+                                    <input type="checkbox" checked value="Parents / Guardian">
+                                    <span>Parents / Guardian</span>
+                                </div>
+                                <div class="capsule-option-item source-option" data-value="Part-time Job">
+                                    <input type="checkbox" value="Part-time Job">
+                                    <span>Part-time Job</span>
+                                </div>
+                                <div class="capsule-option-item source-option" data-value="Scholarship / Allowance">
+                                    <input type="checkbox" value="Scholarship / Allowance">
+                                    <span>Scholarship / Allowance</span>
+                                </div>
+                                <div class="capsule-option-item source-option" data-value="Personal Income">
+                                    <input type="checkbox" value="Personal Income">
+                                    <span>Personal Income</span>
+                                </div>
+                                <div class="capsule-option-item source-option" data-value="Other">
+                                    <input type="checkbox" value="Other">
+                                    <span>Other</span>
+                                </div>
+                            </div>
+
+                            <div class="step-actions-row">
+                                <button class="btn-outlined" id="btn-step3-back">Back</button>
+                                <button class="btn-gold" id="btn-step3-next">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Receive Frequency -->
+                <div class="onboarding-step" id="onboard-step4">
+                    <div class="onboard-land-split">
+                        <div class="onboard-land-left">
+                            <header class="step-header">
+                                <img src="assets/images/t_logo.png" alt="TIP'ED Logo"
+                                    class="step-logo-small dynamic-brand-logo">
+                                <p class="step-tagline-small">Track, Identify, and Personalize Expense Diary</p>
+                            </header>
+
+                            <h2 class="step-question-heading">How do you<br>usually receive<br>money?</h2>
+                        </div>
+
+                        <div class="onboard-land-right">
+                            <span class="step-label">Select:</span>
+
+                            <div class="options-capsule-list">
+                                <div class="capsule-option-item frequency-option" data-value="Daily">
+                                    <input type="radio" name="frequency" value="Daily">
+                                    <span>Daily</span>
+                                </div>
+                                <div class="capsule-option-item frequency-option selected" data-value="Weekly">
+                                    <input type="radio" name="frequency" value="Weekly" checked>
+                                    <span>Weekly</span>
+                                </div>
+                                <div class="capsule-option-item frequency-option" data-value="Biweekly">
+                                    <input type="radio" name="frequency" value="Biweekly">
+                                    <span>Biweekly</span>
+                                </div>
+                                <div class="capsule-option-item frequency-option" data-value="Monthly">
+                                    <input type="radio" name="frequency" value="Monthly">
+                                    <span>Monthly</span>
+                                </div>
+                                <div class="capsule-option-item frequency-option" data-value="Irregular">
+                                    <input type="radio" name="frequency" value="Irregular">
+                                    <span>Irregular</span>
+                                </div>
+                            </div>
+
+                            <div class="step-actions-row">
+                                <button class="btn-outlined" id="btn-step4-back">Back</button>
+                                <button class="btn-gold" id="btn-step4-start">Start!</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Demo Mode Confirmation Dialog -->
+        <div id="demo-confirm-dialog" class="demo-dialog-backdrop hidden">
+            <div class="demo-dialog-card">
+                <h3 class="demo-dialog-title">Confirm Using Demo Mode</h3>
+                <p class="demo-dialog-desc" id="demo-confirm-msg">
+                    You entered 'demo'. Would you like to enable Demo Mode with pre-populated sample dummy expenses?
+                </p>
+                <div class="demo-dialog-actions">
+                    <button class="btn-outlined" id="btn-use-regular">Regular Name</button>
+                    <button class="btn-gold" id="btn-confirm-demo">Confirm Demo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/welcome.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

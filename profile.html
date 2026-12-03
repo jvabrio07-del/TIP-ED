@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profile and Currency - TIP'ED</title>
+    <meta name="description" content="TIP'ED Profile and Currency Settings">
+    <meta name="theme-color" content="#A4956D">
+    <link rel="icon" type="image/png" href="assets/images/favicon_light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="assets/images/favicon_dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/images/favicon_light.png">
+
+    <!-- Early Theme Init (prevents flash before paint) -->
+    <script src="js/theme-init.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+
+<body data-page="profile">
+
+    <!-- App Viewport -->
+    <div class="app-viewport" id="app-viewport">
+
+        <!-- Profile Subpage -->
+        <section id="subpage-profile" class="subpage-container active" aria-label="Profile and Currency">
+            <div class="subpage-content-wrapper profile-subpage-wrapper">
+                <div class="subpage-topbar">
+                    <button class="btn-circle-back" id="btn-back-profile" aria-label="Back to Settings">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20,11H7.83L13.42,5.41L12,4L4,12L12,20L13.41,18.59L7.83,13H20V11Z" />
+                        </svg>
+                    </button>
+                    <h2 class="subpage-title">Profile and Currency</h2>
+                </div>
+
+                <div class="profile-form-container">
+                    <div class="subpage-form-group">
+                        <label class="subpage-form-label" for="et-profile-name">Name:</label>
+                        <input type="text" id="et-profile-name" class="subpage-form-input" placeholder="Your name...">
+                        <p class="subpage-form-caption">Your name will be shown in dashboard.</p>
+                    </div>
+
+                    <div class="subpage-form-group">
+                        <label class="subpage-form-label" for="sp-profile-currency">Country/Currency:</label>
+                        <select id="sp-profile-currency" class="subpage-form-select">
+                            <option value="Philippines (PHP)">Philippines (PHP)</option>
+                            <option value="United States (USD)">United States (USD)</option>
+                            <option value="Euro (EUR)">Euro (EUR)</option>
+                        </select>
+                    </div>
+
+                    <div class="subpage-form-group">
+                        <label class="subpage-form-label" for="sp-profile-source">Funding Source:</label>
+                        <select id="sp-profile-source" class="subpage-form-select">
+                            <option value="Parents / Guardian">Parents / Guardian</option>
+                            <option value="Part-time Job">Part-time Job</option>
+                            <option value="Scholarship / Allowance">Scholarship / Allowance</option>
+                            <option value="Personal Income">Personal Income</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="subpage-form-group">
+                        <label class="subpage-form-label" for="sp-profile-frequency">Receive Frequency:</label>
+                        <select id="sp-profile-frequency" class="subpage-form-select">
+                            <option value="Daily">Daily</option>
+                            <option value="Weekly">Weekly</option>
+                            <option value="Biweekly">Biweekly</option>
+                            <option value="Monthly">Monthly</option>
+                            <option value="Irregular">Irregular</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-gold" id="btn-save-profile" style="margin-top: 16px; width: 100%;">Save
+                        Changes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast Notification -->
+        <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

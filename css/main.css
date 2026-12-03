@@ -1,0 +1,590 @@
+/* Main Stylesheet */
+
+/* Fonts */
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/GothamBook.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/GothamMedium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/GothamBold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/GothamLight.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: block;
+}
+
+/* Theme Tokens */
+:root {
+    --gold-primary: #A4956D;
+    --gold-primary-dark: #7C6E48;
+    --gold-primary-light: #C8BD9C;
+    --gold-accent: #DCD1B1;
+    --gold-subtle: rgba(164, 149, 109, 0.14);
+    --gold-border: #A4956D;
+
+    --white: #FFFFFF;
+    --black: #403430;
+    --danger-red: #E53935;
+    --danger-red-bg: rgba(229, 57, 53, 0.08);
+    --success-green: #4CAF50;
+
+    /* Light theme */
+    --bg-window: linear-gradient(180deg, #F3EDE0 0%, #FFFFFF 100%);
+    --bg-color: #F5F5F7;
+    --surface-color: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --card-shadow: 0 2px 8px rgba(64, 52, 48, 0.07);
+    --card-stroke: rgba(164, 149, 109, 0.18);
+    --text-primary: #403430;
+    --text-secondary: #6E6E73;
+    --divider-color: #E5E5EA;
+
+    /* Bottom capsule navigation */
+    --nav-capsule-bg: linear-gradient(135deg, #EFE8D8 0%, #F5F0E6 50%, #E0D5C3 100%);
+    --nav-selected-circle: #403430;
+    --nav-selected-fg: #FFFFFF;
+    --nav-unselected-fg: #403430;
+    --nav-border: #A4956D;
+
+    /* Inputs & buttons */
+    --input-capsule-bg: linear-gradient(135deg, rgba(164, 149, 109, 0.18) 0%, rgba(164, 149, 109, 0.1) 50%, rgba(164, 149, 109, 0.24) 100%);
+    --input-capsule-border: #A4956D;
+    --button-gold-bg: linear-gradient(135deg, #A4956D 0%, #C8BD9C 50%, #A4956D 100%);
+
+    --font-main: 'Gotham', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Dark Theme Tokens */
+[data-theme="dark"] {
+    --bg-window: linear-gradient(180deg, #2D2619 0%, #000000 100%);
+    --bg-color: #121214;
+    --surface-color: #1C1C20;
+    --card-bg: #24242A;
+    --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --card-stroke: rgba(255, 255, 255, 0.08);
+    --text-primary: #F2F2F7;
+    --text-secondary: #98989D;
+    --divider-color: #2C2C30;
+
+    --nav-capsule-bg: linear-gradient(135deg, #2D2619 0%, #3A3022 50%, #241E15 100%);
+    --nav-selected-circle: #A4956D;
+    --nav-selected-fg: #FFFFFF;
+    --nav-unselected-fg: #F2F2F7;
+    --nav-border: #A4956D;
+
+    --input-capsule-bg: linear-gradient(135deg, rgba(164, 149, 109, 0.22) 0%, rgba(45, 38, 25, 0.5) 50%, rgba(164, 149, 109, 0.28) 100%);
+    --button-gold-bg: linear-gradient(135deg, #7C6E48 0%, #A4956D 50%, #7C6E48 100%);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Canvas & Viewport */
+html {
+    background-color: #F3EDE0;
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    background-color: #121214;
+    color-scheme: dark;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background: var(--bg-window);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-viewport {
+    width: 100%;
+    min-height: 100vh;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Screen Container */
+.screen-container {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.screen-container::-webkit-scrollbar {
+    width: 6px;
+}
+.screen-container::-webkit-scrollbar-thumb {
+    background: rgba(164, 149, 109, 0.3);
+    border-radius: 4px;
+}
+
+/* Screen Views */
+.screen-view {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.text-gold {
+    color: var(--gold-primary) !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.fw-bold {
+    font-weight: 700;
+}
+
+.fw-medium {
+    font-weight: 500;
+}
+
+.fw-book {
+    font-weight: 400;
+}
+
+/* Buttons */
+.btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--button-gold-bg);
+    color: #FFFFFF;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 24px;
+    padding: 12px 22px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(164, 149, 109, 0.35);
+}
+
+.btn-gold:active {
+    transform: scale(0.98);
+}
+
+.btn-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--input-capsule-bg);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 15px;
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 24px;
+    padding: 12px 22px;
+    cursor: pointer;
+}
+
+.btn-outlined:active {
+    transform: scale(0.98);
+}
+
+/* Upper-right Header Settings Button */
+.header-settings-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--card-stroke);
+    background: var(--surface-color);
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.header-settings-btn:hover {
+    border-color: var(--gold-primary);
+    color: var(--gold-primary);
+}
+
+.header-settings-btn:active {
+    transform: scale(0.93);
+}
+
+.header-settings-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* Toast Notification */
+.toast-notification {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(40, 32, 24, 0.95);
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--gold-primary);
+    z-index: 1000;
+    display: none;
+    pointer-events: none;
+    text-align: center;
+    max-width: 90%;
+}
+
+.toast-notification.show {
+    display: block;
+}
+
+/* Reusable In-Page Dialog (replaces native browser alert/confirm) */
+.tiped-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.tiped-dialog-backdrop.hidden {
+    display: none !important;
+}
+
+.tiped-dialog-card {
+    background: var(--surface-color);
+    color: var(--text-primary);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 20px;
+    padding: 22px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+    animation: androidDialogIn 150ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.tiped-dialog-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.tiped-dialog-message {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    white-space: pre-line;
+    margin-bottom: 20px;
+}
+
+.tiped-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.tiped-dialog-actions button {
+    min-width: 96px;
+    height: 42px;
+    padding: 0 18px;
+    font-size: 13.5px;
+}
+
+.tiped-dialog-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--danger-red);
+    color: #FFFFFF;
+    font-family: var(--font-main);
+    font-weight: 700;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+}
+
+.tiped-dialog-btn-danger:active {
+    transform: scale(0.98);
+}
+
+/* Android App Launch Splash Screen */
+html.tiped-splash-pending .app-viewport {
+    opacity: 0;
+}
+
+.app-launch-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg-window);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    opacity: 1;
+    transition: opacity 320ms cubic-bezier(0.2, 0, 0, 1);
+    pointer-events: all;
+}
+
+.app-launch-splash-logo {
+    width: 175px;
+    max-width: 55vw;
+    height: auto;
+    object-fit: contain;
+    animation: tipedSplashLogoIn 480ms cubic-bezier(0.2, 0, 0, 1) both;
+    transition: transform 320ms cubic-bezier(0.2, 0, 0, 1), opacity 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.app-launch-splash-tagline {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-primary);
+    letter-spacing: 0.25px;
+    text-align: center;
+    max-width: 280px;
+    animation: tipedSplashTaglineIn 480ms cubic-bezier(0.2, 0, 0, 1) 120ms both;
+    transition: opacity 240ms ease-out;
+}
+
+.app-launch-splash.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.app-launch-splash.is-leaving .app-launch-splash-logo {
+    transform: scale(1.08);
+    opacity: 0;
+}
+
+.app-launch-splash.is-leaving .app-launch-splash-tagline {
+    opacity: 0;
+}
+
+@keyframes tipedSplashLogoIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.76) translate3d(0, 12px, 0);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.03) translate3d(0, 0, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+}
+
+@keyframes tipedSplashTaglineIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Android-Style Open & Transition Animations */
+@keyframes androidFadeUpIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes androidSlideInRight {
+    from {
+        opacity: 0;
+        transform: translate3d(28px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes androidSlideOutRight {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(28px, 0, 0);
+    }
+}
+
+@keyframes androidSplashIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes androidDialogIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes androidFabIn {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes androidFabOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
+
+.fab-add-expense.fab-entering {
+    animation: androidFabIn 150ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.fab-add-expense.fab-leaving {
+    animation: androidFabOut 110ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    pointer-events: none;
+}
+
+/* Main tab screens (Home, Recorded Expenses, Spending Analysis, Settings) */
+.screen-view:not(.hidden),
+.settings-view:not(.hidden) {
+    animation: androidFadeUpIn 160ms cubic-bezier(0.2, 0, 0, 1) both;
+    will-change: opacity, transform;
+}
+
+/* Android subpage open / close (Profile, Theme, About, Reset Data) */
+.subpage-container.active .subpage-content-wrapper {
+    animation: androidSlideInRight 160ms cubic-bezier(0.2, 0, 0, 1) both;
+    will-change: opacity, transform;
+}
+
+.subpage-container.page-leaving-back .subpage-content-wrapper {
+    animation: androidSlideOutRight 80ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    will-change: opacity, transform;
+}
+
+/* Welcome splash & onboarding steps */
+.welcome-center-content {
+    animation: androidSplashIn 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.onboarding-step.active .onboard-land-split,
+.onboarding-step.active .disclaimer-card-wrapper {
+    animation: androidSlideInRight 160ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Modals & dialogs */
+.dashboard-modal-backdrop:not(.hidden) .dashboard-modal-card,
+.demo-dialog-backdrop:not(.hidden) .demo-dialog-card,
+.tutorial-modal-overlay:not(.hidden) .tutorial-card {
+    animation: androidDialogIn 150ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen-view:not(.hidden),
+    .settings-view:not(.hidden),
+    .subpage-container.active .subpage-content-wrapper,
+    .subpage-container.page-leaving-back .subpage-content-wrapper,
+    .welcome-center-content,
+    .onboarding-step.active .onboard-land-split,
+    .dashboard-modal-backdrop:not(.hidden) .dashboard-modal-card,
+    .demo-dialog-backdrop:not(.hidden) .demo-dialog-card,
+    .tutorial-modal-overlay:not(.hidden) .tutorial-card,
+    .fab-add-expense.fab-entering,
+    .fab-add-expense.fab-leaving {
+        animation: none !important;
+    }
+}

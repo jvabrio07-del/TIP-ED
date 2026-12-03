@@ -1,0 +1,523 @@
+/* E-Receipt Preview & Thermal Print Animation (synced with TIP'ED Android) */
+
+@font-face {
+    font-family: 'MerchantCopy';
+    src: url('../assets/fonts/merchant_copy.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.joven-receipt-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    overflow-y: auto;
+}
+
+.joven-receipt-modal.hidden {
+    display: none !important;
+}
+
+.joven-receipt-dialog {
+    width: min(100%, 420px);
+    max-height: 92dvh;
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 20px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    padding: 18px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+    animation: androidDialogIn 150ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.joven-receipt-dialog.is-printing-stage {
+    width: min(100%, 420px);
+}
+
+.joven-receipt-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.joven-receipt-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.joven-receipt-x {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 24px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.joven-receipt-x:hover {
+    background: var(--gold-subtle);
+    color: var(--text-primary);
+}
+
+/* Period Selection Controls (synced with TIP'ED modal inputs) */
+.joven-receipt-period-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.joven-receipt-period-controls > label,
+.joven-receipt-date-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold-primary);
+    margin-bottom: 4px;
+}
+
+.joven-receipt-period-controls select,
+.joven-receipt-period-controls input {
+    width: 100%;
+    height: 44px;
+    background: var(--input-capsule-bg);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 0 12px;
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+}
+
+.joven-receipt-period-controls select:focus,
+.joven-receipt-period-controls input:focus {
+    box-shadow: 0 0 0 2px rgba(164, 149, 109, 0.3);
+}
+
+[data-theme="dark"] .joven-receipt-period-controls select option {
+    background: #24242A;
+    color: #FFFFFF;
+}
+
+.joven-receipt-date-control {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.joven-receipt-period-error {
+    min-height: 0;
+    margin: 0;
+    color: var(--danger-red);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.joven-receipt-period-error:empty {
+    display: none;
+}
+
+.joven-receipt-period-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.joven-receipt-period-actions button {
+    flex: 1;
+    height: 44px;
+    font-size: 13.5px;
+    padding: 0 14px;
+}
+
+/* Thermal Printer Stage */
+.joven-receipt-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.joven-receipt-printer-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 8px;
+}
+
+.joven-receipt-status {
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    color: var(--gold-primary);
+    text-transform: uppercase;
+}
+
+/* Printer Outlet Slot Bar (matches Android bottom_nav_capsule_bg) */
+.joven-receipt-slot {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--nav-capsule-bg);
+    border: 1px solid var(--nav-border);
+    flex-shrink: 0;
+}
+
+.joven-receipt-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin-top: 10px;
+}
+
+/* Clipped Container for Thermal Paper Roll Animation */
+.joven-receipt-clip {
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.joven-receipt-scroll {
+    width: 100%;
+    max-height: min(56dvh, 460px);
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    padding: 4px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.joven-receipt-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.joven-receipt-scroll::-webkit-scrollbar-thumb {
+    background: rgba(164, 149, 109, 0.35);
+    border-radius: 4px;
+}
+
+/* Printable Thermal Paper Card (~320dp width like Android CardView) */
+.joven-receipt-paper {
+    width: min(100%, 328px);
+    height: max-content;
+    padding: 20px 18px;
+    border-radius: 16px;
+    background: #FAFAFA;
+    color: #2B2418;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    font-family: 'MerchantCopy', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: text;
+    will-change: transform;
+}
+
+.joven-receipt-paper.is-printing {
+    animation: thermalReceiptPrint 2200ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes thermalReceiptPrint {
+    from {
+        transform: translate3d(0, -102%, 0);
+    }
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.joven-receipt-logo {
+    width: 100px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+
+.joven-receipt-tagline {
+    margin-top: 4px;
+    text-align: center;
+    color: #59503A;
+    font-size: 13px;
+    line-height: 1.25;
+}
+
+.joven-receipt-subtitle {
+    margin-top: 8px;
+    text-align: center;
+    color: #2B2418;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.joven-receipt-rule {
+    width: 100%;
+    border-top: 2px dashed #8E7E56;
+    margin: 9px 0;
+}
+
+.joven-receipt-meta-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.joven-receipt-meta {
+    width: 100%;
+    text-align: left;
+    color: #2B2418;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.joven-receipt-section-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.joven-receipt-section-head h3,
+.joven-receipt-center-heading {
+    color: #2B2418;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.joven-receipt-center-heading {
+    width: 100%;
+    text-align: center;
+    margin-top: 2px;
+}
+
+.joven-receipt-col-hint {
+    color: #6E6E73;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.joven-receipt-items,
+.joven-receipt-categories {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.joven-receipt-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.joven-receipt-item-top {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    color: #2B2418;
+}
+
+.joven-receipt-item-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.joven-receipt-item-amount {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.joven-receipt-item-sub {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    color: #6E6E73;
+}
+
+.joven-receipt-item-sub strong {
+    color: #2B2418;
+    font-weight: 700;
+}
+
+.joven-receipt-category {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    color: #2B2418;
+}
+
+.joven-receipt-category strong {
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.joven-receipt-empty {
+    color: #6E6E73;
+    font-size: 13px;
+    text-align: left;
+}
+
+.joven-receipt-summary-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #2B2418;
+    font-weight: 700;
+}
+
+.joven-receipt-balance {
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+.joven-receipt-total {
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+.joven-receipt-total strong {
+    font-size: 19px;
+}
+
+.joven-receipt-thanks {
+    margin-top: 4px;
+    text-align: center;
+    color: #2B2418;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.joven-receipt-footer-tagline {
+    margin-top: 2px;
+    text-align: center;
+    color: #6E6E73;
+    font-size: 13px;
+}
+
+/* Action Buttons (fades in after thermal print finishes) */
+.joven-receipt-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 400ms ease, visibility 400ms ease;
+}
+
+.joven-receipt-actions.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.joven-receipt-actions-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.joven-receipt-actions button {
+    height: 44px;
+    font-size: 13px;
+    padding: 0 14px;
+}
+
+.joven-receipt-close-full {
+    width: 100%;
+}
+
+/* Landscape / Desktop 2-Column Split (matches Android layout-land/dialog_e_receipt.xml) */
+@media (min-width: 760px) {
+    .joven-receipt-dialog.is-printing-stage {
+        width: min(100%, 660px);
+        padding: 20px;
+    }
+
+    .joven-receipt-dialog.is-printing-stage .joven-receipt-body {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .joven-receipt-dialog.is-printing-stage .joven-receipt-scroll {
+        max-height: min(62dvh, 420px);
+    }
+
+    .joven-receipt-dialog.is-printing-stage .joven-receipt-actions {
+        margin-top: 0;
+        gap: 12px;
+        padding: 0 6px;
+    }
+
+    .joven-receipt-dialog.is-printing-stage .joven-receipt-actions-pair {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .joven-receipt-dialog {
+        padding: 14px;
+    }
+
+    .joven-receipt-date-control {
+        grid-template-columns: 1fr;
+    }
+
+    .joven-receipt-paper {
+        padding: 16px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .joven-receipt-paper.is-printing {
+        animation: none !important;
+        transform: none !important;
+    }
+}

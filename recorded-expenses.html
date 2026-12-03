@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Recorded Expenses - TIP'ED</title>
+    <meta name="description" content="TIP'ED Recorded Expenses History">
+    <meta name="theme-color" content="#A4956D">
+    <link rel="icon" type="image/png" href="assets/images/favicon_light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="assets/images/favicon_dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/images/favicon_light.png">
+
+    <!-- Early Theme Init (prevents flash before paint) -->
+    <script src="js/theme-init.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/nav-capsule.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+
+<body data-page="recorded-expenses">
+
+    <!-- App Viewport -->
+    <div class="app-viewport" id="app-viewport">
+
+        <!-- Main Screens Container -->
+        <main class="screen-container" id="screen-container">
+
+            <!-- Recorded Expenses Screen -->
+            <section id="screen-history" class="screen-view" aria-label="Recorded Expenses Screen">
+                <div class="history-container">
+                    <header class="history-header">
+                        <h1>Recorded Expenses</h1>
+                        <button class="header-settings-btn" id="nav-settings" type="button" aria-label="Settings">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97ZM12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5Z" />
+                            </svg>
+                        </button>
+                    </header>
+
+                    <div class="history-layout">
+                        <aside class="history-period" aria-label="Transaction period">
+                            <label for="expense-month">Choose month and year</label>
+                            <input id="expense-month" type="month">
+                        </aside>
+
+                        <div class="history-content">
+                            <nav class="history-category-scroll" aria-label="Filter transactions by type or category">
+                                <div class="history-category-list" id="history-category-list">
+                                    <button class="history-category-chip is-selected" type="button" data-filter="all"
+                                        aria-pressed="true">All</button>
+                                    <button class="history-category-chip" type="button" data-filter="food"
+                                        aria-pressed="false">Food</button>
+                                    <button class="history-category-chip" type="button" data-filter="transportation"
+                                        aria-pressed="false">Transportation</button>
+                                    <button class="history-category-chip" type="button" data-filter="school"
+                                        aria-pressed="false">School Supplies</button>
+                                    <button class="history-category-chip" type="button" data-filter="load"
+                                        aria-pressed="false">Load/Data</button>
+                                    <button class="history-category-chip" type="button" data-filter="entertainment"
+                                        aria-pressed="false">Entertainment</button>
+                                    <button class="history-category-chip" type="button" data-filter="others"
+                                        aria-pressed="false">Others</button>
+                                </div>
+                            </nav>
+
+                            <section class="history-balance-card" aria-label="Remaining balance">
+                                <span>Remaining Balance:</span>
+                                <strong id="history-balance">₱ 0.00</strong>
+                            </section>
+
+                            <section class="history-transaction-list" id="history-transaction-list"
+                                aria-label="Recorded transactions" aria-live="polite">
+                                <p class="history-empty-state">No recorded transactions found for this selection</p>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Navigation Capsule -->
+        <div id="nav-capsule-wrapper" class="nav-capsule-wrapper">
+            <nav class="nav-capsule" aria-label="Bottom Navigation Capsule">
+                <!-- Home Tab -->
+                <button class="nav-item" id="nav-home" aria-label="Home" aria-selected="false">
+                    <span class="nav-icon-container">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+                        </svg>
+                    </span>
+                    <span class="sr-only">Home</span>
+                </button>
+
+                <!-- Recorded Expenses Tab -->
+                <button class="nav-item active" id="nav-history" aria-label="Recorded Expenses" aria-selected="true">
+                    <span class="nav-icon-container">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M7,7H17V9H7V7M7,11H13V13H7V11M17.5,16.5L16,15L14.5,16.5L13,15L11.5,16.5L10,15L8.5,16.5L7,15L17.5,16.5Z" />
+                        </svg>
+                    </span>
+                    <span class="sr-only">Recorded Expenses</span>
+                </button>
+
+                <!-- Center Logo -->
+                <div class="nav-brand-item" id="nav-brand" role="presentation">
+                    <img src="assets/images/t_logo.png" alt="TIP'ED Brand" class="nav-brand-logo dynamic-brand-logo">
+                </div>
+
+                <!-- Spending Analysis Tab -->
+                <button class="nav-item" id="nav-analysis" aria-label="Spending Analysis" aria-selected="false">
+                    <span class="nav-icon-container">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12.5,7H9.5V8.5H12.5A2,2 0 0,1 14.5,10.5A2,2 0 0,1 12.5,12.5H9.5V17H8V7H9.5V11H12.5A0.5,0.5 0 0,0 13,10.5A0.5,0.5 0 0,0 12.5,10H7V8.5H12.5Z" />
+                        </svg>
+                    </span>
+                    <span class="sr-only">Spending Analysis</span>
+                </button>
+
+                <!-- Ipon Tracker Tab -->
+                <button class="nav-item" id="nav-ipon" aria-label="Ipon Tracker" aria-selected="false">
+                    <span class="nav-icon-container">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21,18V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V6H12C10.89,6 10,6.9 10,8V16A2,2 0 0,0 12,18M12,16H22V8H12M16,13.5A1.5,1.5 0 0,1 14.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,12A1.5,1.5 0 0,1 16,13.5Z" />
+                        </svg>
+                    </span>
+                    <span class="sr-only">Ipon Tracker</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Floating Action Button (FAB) -->
+        <button class="fab-add-expense" id="fab-add-expense" aria-label="Add Expense">
+            <svg viewBox="0 0 24 24">
+                <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
+            </svg>
+        </button>
+
+        <!-- Record Expense Modal -->
+        <div id="modal-add-expense" class="dashboard-modal-backdrop hidden">
+            <div class="dashboard-modal-card">
+                <h3 class="dashboard-modal-title">Add Expense</h3>
+                <div class="modal-form-group">
+                    <label class="modal-form-label" for="et-expense-title">Item Name:</label>
+                    <input type="text" id="et-expense-title" class="modal-form-input"
+                        placeholder="e.g. Lunch, Jeep Fare">
+                </div>
+                <div class="modal-form-group">
+                    <label class="modal-form-label" for="et-expense-amount">Amount:</label>
+                    <input type="number" id="et-expense-amount" class="modal-form-input" placeholder="0.00" step="any">
+                </div>
+                <div class="modal-form-group">
+                    <label class="modal-form-label" for="sp-expense-category">Category:</label>
+                    <select id="sp-expense-category" class="modal-form-select">
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="School Supplies">School Supplies</option>
+                        <option value="Load/Data">Load/Data</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="modal-form-group">
+                    <label class="modal-form-label" for="et-expense-notes">Notes (Optional):</label>
+                    <input type="text" id="et-expense-notes" class="modal-form-input" placeholder="Extra details...">
+                </div>
+                <label class="modal-checkbox-row">
+                    <input type="checkbox" id="cb-add-outside">
+                    <span>Exclude from Spending Target (Outside Budget)</span>
+                </label>
+                <div class="modal-actions-row">
+                    <button class="btn-outlined" id="btn-cancel-expense">Cancel</button>
+                    <button class="btn-gold" id="btn-save-expense">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Expense Modal -->
+        <div id="modal-edit-expense" class="dashboard-modal-backdrop hidden">
+            <div class="dashboard-modal-card">
+                <h3 class="dashboard-modal-title" id="edit-transaction-heading">Edit / View Expense</h3>
+                <div class="modal-form-group">
+                    <label class="modal-form-label" id="edit-transaction-title-label" for="et-edit-title">Item Name:</label>
+                    <input type="text" id="et-edit-title" class="modal-form-input">
+                </div>
+                <div class="modal-form-group">
+                    <label class="modal-form-label" for="et-edit-amount">Amount:</label>
+                    <input type="number" id="et-edit-amount" class="modal-form-input" step="any">
+                </div>
+                <div class="modal-form-group" id="edit-expense-category-group">
+                    <label class="modal-form-label" for="sp-edit-category">Category:</label>
+                    <select id="sp-edit-category" class="modal-form-select">
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="School Supplies">School Supplies</option>
+                        <option value="Load/Data">Load/Data</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="modal-form-group">
+                    <label class="modal-form-label" for="et-edit-notes">Notes:</label>
+                    <input type="text" id="et-edit-notes" class="modal-form-input">
+                </div>
+                <label class="modal-checkbox-row" id="edit-expense-outside-row">
+                    <input type="checkbox" id="cb-edit-outside">
+                    <span>Mark as outside target</span>
+                </label>
+                <div class="modal-actions-row">
+                    <button class="btn-danger-solid" id="btn-delete-expense">Delete</button>
+                    <button class="btn-gold" id="btn-update-expense">Update</button>
+                    <button class="btn-outlined" id="btn-cancel-edit">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

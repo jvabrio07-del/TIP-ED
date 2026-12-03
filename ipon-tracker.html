@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ipon Tracker - TIP'ED</title>
+    <meta name="description" content="TIP'ED Personal Savings and Goal Tracker">
+    <meta name="theme-color" content="#A4956D">
+    <link rel="icon" type="image/png" href="assets/images/favicon_light.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="assets/images/favicon_dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/images/favicon_light.png">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/nav-capsule.css">
+    <link rel="stylesheet" href="css/ipon-tracker.css">
+</head>
+
+<body data-page="ipon-tracker">
+    <div class="app-viewport" id="app-viewport">
+        <main class="screen-container" id="screen-container">
+            <section class="ipon-screen" aria-label="Ipon Tracker">
+                <div class="ipon-container">
+                    <header class="ipon-header">
+                        <div>
+                            <h1>Ipon Tracker</h1>
+                            <p>Personal Savings &amp; Goal Tracker</p>
+                        </div>
+                        <button class="header-settings-btn" id="nav-settings" type="button" aria-label="Settings">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97ZM12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5Z" />
+                            </svg>
+                        </button>
+                    </header>
+
+                    <section class="ipon-savings-card" aria-labelledby="ipon-current-title">
+                        <h2 id="ipon-current-title">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 4H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm-7 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+                            </svg>
+                            Current Personal Savings
+                        </h2>
+                        <strong class="ipon-current-amount" id="ipon-current-amount">₱0.00</strong>
+                        <div class="ipon-totals" aria-live="polite">
+                            <div class="ipon-total-row ipon-total-allowance">
+                                <span>Allowance</span>
+                                <strong id="ipon-allowance-balance">₱0.00</strong>
+                            </div>
+                            <div class="ipon-total-row ipon-total-added">
+                                <span>Total Added</span>
+                                <strong id="ipon-total-added">₱0.00</strong>
+                            </div>
+                            <div class="ipon-total-row ipon-total-used">
+                                <span>Total Used</span>
+                                <strong id="ipon-total-withdrawn">₱0.00</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="ipon-actions">
+                        <button class="ipon-deposit-button" id="ipon-deposit" type="button">
+                            <span aria-hidden="true">+</span> Add Ipon
+                        </button>
+                        <button class="ipon-withdraw-button" id="ipon-withdraw" type="button">
+                            <span aria-hidden="true">−</span> Used Ipon
+                        </button>
+                    </div>
+
+                    <section class="ipon-goal-card" aria-labelledby="ipon-goal-title">
+                        <div class="ipon-goal-heading">
+                            <h2 id="ipon-goal-title">Goal: No goal set</h2>
+                            <button class="ipon-edit-goal" id="ipon-edit-goal" type="button"
+                                aria-label="Edit savings goal">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="ipon-progress-track" role="progressbar" id="ipon-progress"
+                            aria-label="Savings goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <span id="ipon-progress-fill"></span>
+                        </div>
+                        <p class="ipon-goal-summary" id="ipon-goal-summary">Set a savings goal to track your progress.</p>
+                    </section>
+
+                    <section class="ipon-simulation-card" aria-labelledby="ipon-simulation-title">
+                        <h2 class="ipon-simulation-title" id="ipon-simulation-title">
+                            <button class="ipon-simulation-toggle" id="ipon-simulation-toggle" type="button"
+                                aria-expanded="false" aria-controls="ipon-simulation-content">
+                                <span class="ipon-simulation-toggle-copy">
+                                    <span class="ipon-simulation-toggle-label">Savings Simulation</span>
+                                    <span class="ipon-simulation-toggle-hint">Explore a savings plan</span>
+                                </span>
+                                <span class="ipon-simulation-chevron" aria-hidden="true"></span>
+                            </button>
+                        </h2>
+
+                        <div class="ipon-simulation-content hidden" id="ipon-simulation-content">
+                            <div class="ipon-simulation-heading">
+                                <p>Explore a possible savings plan without changing your actual records.</p>
+                                <div class="ipon-simulation-heading-actions">
+                                    <button class="ipon-simulation-help" id="ipon-simulation-help" type="button"
+                                        aria-expanded="false" aria-controls="ipon-simulation-instructions">
+                                        How it works
+                                    </button>
+                                    <button class="ipon-simulation-reset" id="ipon-simulation-reset" type="button">
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="ipon-simulation-instructions hidden" id="ipon-simulation-instructions">
+                                <h3>How the simulation works</h3>
+                                <ol>
+                                    <li>Enter an amount you might save and choose weekly or monthly.</li>
+                                    <li>Compare your current savings with the projection after one contribution.</li>
+                                    <li>The time estimate shows how many contributions it may take to reach your goal.</li>
+                                </ol>
+                                <p>This is only a projection. It never changes your actual savings; only confirmed Add Ipon or Used Ipon transactions do that.</p>
+                            </div>
+
+                            <div class="ipon-simulation-controls">
+                                <label for="ipon-simulation-contribution">Hypothetical contribution</label>
+                                <div class="ipon-simulation-input-row">
+                                    <div class="ipon-input-wrap">
+                                        <span id="ipon-simulation-currency">₱</span>
+                                        <input id="ipon-simulation-contribution" type="number" min="0" step="0.01"
+                                            inputmode="decimal" value="0">
+                                    </div>
+                                    <label class="ipon-simulation-frequency-label" for="ipon-simulation-frequency">
+                                        Every
+                                        <select id="ipon-simulation-frequency">
+                                            <option value="weekly">Week</option>
+                                            <option value="monthly">Month</option>
+                                        </select>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="ipon-simulation-comparison" aria-live="polite">
+                                <article class="ipon-simulation-plan ipon-simulation-current">
+                                    <h3>Current Savings</h3>
+                                    <strong class="ipon-simulation-balance" id="ipon-simulation-actual-balance">₱0.00</strong>
+                                    <p class="ipon-simulation-target" id="ipon-simulation-actual-target"></p>
+                                    <div class="ipon-simulation-progress" id="ipon-simulation-actual-progress"
+                                        role="progressbar" aria-label="Current savings goal progress" aria-valuemin="0"
+                                        aria-valuemax="100" aria-valuenow="0">
+                                        <span id="ipon-simulation-actual-fill"></span>
+                                    </div>
+                                    <p class="ipon-simulation-summary" id="ipon-simulation-actual-summary"></p>
+                                </article>
+                                <article class="ipon-simulation-plan ipon-simulation-projected">
+                                    <h3>Simulated Savings</h3>
+                                    <strong class="ipon-simulation-balance" id="ipon-simulation-projected-balance">₱0.00</strong>
+                                    <p class="ipon-simulation-target" id="ipon-simulation-projected-target"></p>
+                                    <div class="ipon-simulation-progress" id="ipon-simulation-projected-progress"
+                                        role="progressbar" aria-label="Projected savings goal progress" aria-valuemin="0"
+                                        aria-valuemax="100" aria-valuenow="0">
+                                        <span id="ipon-simulation-projected-fill"></span>
+                                    </div>
+                                    <p class="ipon-simulation-summary" id="ipon-simulation-projected-summary"></p>
+                                </article>
+                            </div>
+
+                            <div class="ipon-simulation-results">
+                                <div>
+                                    <span>Remaining after one contribution</span>
+                                    <strong id="ipon-simulation-remaining"></strong>
+                                </div>
+                                <div>
+                                    <span>Estimated time to goal</span>
+                                    <strong id="ipon-simulation-time"></strong>
+                                </div>
+                            </div>
+                            <p class="ipon-simulation-note" id="ipon-simulation-note"></p>
+                        </div>
+                    </section>
+
+                    <section class="ipon-history-section" aria-labelledby="ipon-history-title">
+                        <h2 id="ipon-history-title">Personal Savings History</h2>
+                        <div class="ipon-history-list" id="ipon-history-list" aria-live="polite"></div>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <section class="ipon-modal hidden" id="ipon-entry-modal" role="dialog" aria-modal="true"
+            aria-labelledby="ipon-entry-title">
+            <div class="ipon-modal-card">
+                <h2 id="ipon-entry-title">Add Ipon</h2>
+                <form id="ipon-entry-form">
+                    <p class="ipon-entry-date hidden" id="ipon-entry-date"></p>
+                    <p class="ipon-entry-balance" id="ipon-entry-balance"></p>
+                    <label for="ipon-entry-amount">Amount</label>
+                    <div class="ipon-input-wrap">
+                        <span id="ipon-entry-currency">₱</span>
+                        <input id="ipon-entry-amount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+                    </div>
+                    <p class="ipon-form-error" id="ipon-entry-error" role="alert"></p>
+                    <div class="ipon-modal-actions">
+                        <button class="ipon-delete-button hidden" id="ipon-entry-delete" type="button">Delete</button>
+                        <button class="ipon-cancel-button" type="button" data-close-modal>Cancel</button>
+                        <button class="ipon-confirm-button" id="ipon-entry-submit" type="submit">Add Ipon</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="ipon-modal hidden" id="ipon-goal-modal" role="dialog" aria-modal="true"
+            aria-labelledby="ipon-goal-modal-title">
+            <div class="ipon-modal-card">
+                <h2 id="ipon-goal-modal-title">Edit Savings Goal</h2>
+                <form id="ipon-goal-form">
+                    <label for="ipon-goal-name-input">Goal name</label>
+                    <input id="ipon-goal-name-input" type="text" maxlength="60" required>
+                    <label for="ipon-goal-amount-input">Goal amount</label>
+                    <div class="ipon-input-wrap">
+                        <span id="ipon-goal-currency">₱</span>
+                        <input id="ipon-goal-amount-input" type="number" min="0.01" step="0.01" inputmode="decimal"
+                            required>
+                    </div>
+                    <p class="ipon-form-error" id="ipon-goal-error" role="alert"></p>
+                    <div class="ipon-modal-actions">
+                        <button class="ipon-cancel-button" type="button" data-close-modal>Cancel</button>
+                        <button class="ipon-confirm-button" type="submit">Save Goal</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <div id="nav-capsule-wrapper" class="nav-capsule-wrapper nav-shifted">
+            <nav class="nav-capsule" aria-label="Bottom Navigation Capsule">
+                <button class="nav-item" id="nav-home" aria-label="Home" aria-selected="false">
+                    <span class="nav-icon-container"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+                        </svg></span>
+                    <span class="sr-only">Home</span>
+                </button>
+                <button class="nav-item" id="nav-history" aria-label="Recorded Expenses" aria-selected="false">
+                    <span class="nav-icon-container"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M7,7H17V9H7V7M7,11H13V13H7V11Z" />
+                        </svg></span>
+                    <span class="sr-only">Recorded Expenses</span>
+                </button>
+                <div class="nav-brand-item" id="nav-brand" role="presentation">
+                    <img src="assets/images/t_logo_dark.png" alt="TIP'ED Brand"
+                        class="nav-brand-logo dynamic-brand-logo">
+                </div>
+                <button class="nav-item" id="nav-analysis" aria-label="Spending Analysis" aria-selected="false">
+                    <span class="nav-icon-container"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12.5,7H9.5V8.5H12.5A2,2 0 0,1 14.5,10.5A2,2 0 0,1 12.5,12.5H9.5V17H8V7H9.5V11H12.5A0.5,0.5 0 0,0 13,10.5A0.5,0.5 0 0,0 12.5,10H7V8.5H12.5Z" />
+                        </svg></span>
+                    <span class="sr-only">Spending Analysis</span>
+                </button>
+                <button class="nav-item active" id="nav-ipon" aria-label="Ipon Tracker" aria-selected="true">
+                    <span class="nav-icon-container">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M21,18V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V6H12C10.89,6 10,6.9 10,8V16A2,2 0 0,0 12,18M12,16H22V8H12M16,13.5A1.5,1.5 0 0,1 14.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,12A1.5,1.5 0 0,1 16,13.5Z" />
+                        </svg>
+                    </span>
+                    <span class="sr-only">Ipon Tracker</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/ipon-tracker.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
